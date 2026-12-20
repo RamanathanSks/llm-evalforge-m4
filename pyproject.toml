@@ -1,0 +1,74 @@
+[project]
+name = "eval05"
+version = "0.1.0"
+description = "05 LLM Eval Harness (eval05) — High-Accuracy 4-Stage Cascaded Evaluation Engine"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "aiolimiter>=1.3.0",
+    "blake3>=1.0.0",
+    "duckdb>=2.0.0",
+    "httpx>=0.29.0",
+    "jsonschema>=4.26.0",
+    "numpy>=2.4.0",
+    "opentelemetry-api>=1.40.0",
+    "pyarrow>=20.0.0",
+    "pydantic>=2.12.0",
+    "pyyaml>=6.0.2",
+    "rich>=14.0.0",
+    "scikit-learn>=1.8.0",
+    "scipy>=1.16.0",
+    "textual>=8.0.0",
+    "typer>=0.24.0",
+    "wasmtime>=50.0.0",
+]
+
+[project.scripts]
+eval05 = "eval05.cli.main:app"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.19.0",
+    "pytest>=9.0.0",
+    "pytest-asyncio>=1.3.0",
+    "ruff>=0.15.0",
+    "types-jsonschema>=4.26.0.20260101",
+    "types-PyYAML>=6.0.12.20250915",
+]
+
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/eval05"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests", "benchmarks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+warn_unused_configs = true
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = [
+    "blake3.*",
+    "duckdb.*",
+    "scipy.*",
+    "sklearn.*",
+    "wasmtime.*",
+    "pyarrow.*",
+]
+ignore_missing_imports = true

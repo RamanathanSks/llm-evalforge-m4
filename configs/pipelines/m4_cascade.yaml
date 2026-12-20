@@ -1,0 +1,11 @@
+name: m4_cascade
+mode: m4_cascade
+rubric_path: configs/rubrics/rag_groundedness_v1.yaml
+jury_path: configs/juries/default_disjoint_jury.yaml
+deterministic_short_circuit: true
+swap_debiasing: true
+enforce_lineage_isolation: true
+min_disjoint_families: 3
+uncertainty_band: 0.10
+max_concurrency: 16
+rate_limit_per_second: 50.0
